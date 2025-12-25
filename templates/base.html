@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>{% block title %}ULTRA Course{% endblock %}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#0b0b12;
+  --card:rgba(255,255,255,.08);
+  --text:#fff;
+  --accent:#8f00ff;
+  --accent2:#ff7a18;
+}
+body.light{--bg:#f5f6ff;--card:#fff;--text:#000}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Segoe UI,sans-serif;
+  background:radial-gradient(circle at top,#1a0033,var(--bg));
+  color:var(--text);min-height:100vh;
+  transition:.5s;overflow-x:hidden;
+}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:20px 40px;
+  backdrop-filter:blur(20px);
+}
+.logo{
+  font-size:28px;font-weight:900;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+nav a{
+  color:var(--text);
+  margin:0 12px;
+  text-decoration:none;
+}
+.toggle{
+  width:55px;height:28px;background:#333;
+  border-radius:20px;cursor:pointer;position:relative;
+}
+.toggle span{
+  width:22px;height:22px;background:#fff;
+  border-radius:50%;position:absolute;
+  top:3px;left:3px;transition:.4s;
+}
+body.light .toggle span{left:30px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ULTRA COURSE</div>
+  <nav>
+    <a href="/">Курсы</a>
+    <a href="/login/">Вход</a>
+    <a href="/register/">Регистрация</a>
+  </nav>
+  <div class="toggle" onclick="toggleMode()"><span></span></div>
+</header>
+
+{% block content %}{% endblock %}
+
+<script>
+function toggleMode(){
+  document.body.classList.toggle('light');
+}
+</script>
+
+</body>
+</html>

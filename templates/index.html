@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Курсы{% endblock %}
+
+{% block content %}
+<section style="text-align:center;padding:120px 20px">
+  <h1 style="font-size:64px">Онлайн-курсы<br>нового поколения</h1>
+  <p>Backend • Frontend • AI</p>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;padding:60px">
+  <div style="background:var(--card);padding:30px;border-radius:30px">
+    <h3>Django REST</h3>
+    <p>API + JWT</p>
+    <p>Старт: 15 января 2025</p>
+    <b>$49</b>
+  </div>
+
+  <div style="background:var(--card);padding:30px;border-radius:30px">
+    <h3>Frontend PRO</h3>
+    <p>HTML • Animation</p>
+    <p>Старт: 1 февраля 2025</p>
+    <b>$39</b>
+  </div>
+</section>
+{% endblock %}
